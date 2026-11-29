@@ -1,55 +1,25 @@
-import { CirclePlus, Minimize2 } from "lucide-react";
+import { Minimize2 } from "lucide-react";
 import ZoroWallpaper from "../../assets/gif/zoro-monochrome-one-piece-moewalls-com.mp4";
 import ImagemTeste from "../../assets/coverArtists/Doglas & lavinia.png";
-import { useContext, useState } from "react";
-import { FaCheckCircle } from "react-icons/fa";
-import { Bounce, ToastContainer, toast } from "react-toastify";
+import { useContext } from "react";
+
 import { ExpandedContext } from "../../context/ExpandedContext";
+import PlaylistRemovingOrAdition from "../../components/buttons/PlaylistRemovingOrAdition";
+import { ToastContainer } from "react-toastify/unstyled";
 
 // TODO FAZER FUNÇÃO PARA VERIFICAR O TEMPO EM QUE O MOUSE ESTÁ OCIOSO
 
 const SongView = () => {
   // Context Expanded
-  const {setExpanded} = useContext(ExpandedContext);
+  const { setExpanded } = useContext(ExpandedContext);
   const toggleExpandedFalse = () => setExpanded(false);
   const toggleExpandedTrue = () => setExpanded(true);
 
-  const [checkPlaylist, setCheckPlaylist] = useState(false);
-  const checkFn = () => {
-    const checkedIsTrue = !checkPlaylist;
-    setCheckPlaylist(checkedIsTrue);
-    if (checkedIsTrue) {
-      // Adicionar o nome da playlist que foi adicionada
-      return toast.success("Adicionado a playlist", {
-        position: "bottom-right",
-        autoClose: 5000,
-        hideProgressBar: false,
-        closeOnClick: false,
-        pauseOnHover: true,
-        draggable: true,
-        progress: undefined,
-        theme: "dark",
-        transition: Bounce,
-      });
-    } else {
-      toast.warn("Removido da playlist", {
-        position: "bottom-right",
-        autoClose: 5000,
-        hideProgressBar: false,
-        closeOnClick: false,
-        pauseOnHover: true,
-        draggable: true,
-        progress: undefined,
-        theme: "dark",
-        transition: Bounce,
-      });
-    }
-  };
-
   return (
-    <div className="h-full min-h-0 min-w-0 w-full flex flex-col items-center relative p-10"
-    onMouseOver={toggleExpandedFalse}
-    onMouseOut={toggleExpandedTrue}
+    <div
+      className="h-full min-h-0 min-w-0 w-full flex flex-col items-center relative p-10"
+      onMouseOver={toggleExpandedFalse}
+      onMouseOut={toggleExpandedTrue}
     >
       <video
         autoPlay
@@ -66,16 +36,7 @@ const SongView = () => {
       <div className=" w-full h-[10%] flex justify-between z-10">
         <span className="text-white font-bold">{"NOME MÚSICA"}</span>
         <div className="flex  gap-5">
-          <span onClick={checkFn}>
-            {checkPlaylist ? (
-              <FaCheckCircle
-                className="text-green-600 transition-all cursor-pointer"
-                size={25}
-              />
-            ) : (
-              <CirclePlus className="text-zinc-100/40 hover:text-white transition-all cursor-pointer" />
-            )}
-          </span>
+          <PlaylistRemovingOrAdition size={30} />
           <Minimize2 className="text-zinc-100/40 hover:text-white transition-all cursor-pointer" />
         </div>
       </div>
