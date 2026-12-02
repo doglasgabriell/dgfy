@@ -13,12 +13,11 @@ return new class extends Migration
     {
         Schema::create('playlists', function (Blueprint $table) {
             $table->id();
-            $table->string("nome");
-            $table->string("descricao");
-            $table->string("tipo_playlist");
-            $table->file("capa");
-            $table->float("minutos_totais");
-        
+            $table->foreignId("user_id")->constrained()->cascadeOnDelete();
+            $table->string("type");
+            $table->string("title");
+            $table->integer("duration_seconds");
+            $table->integer("songs_quantity");
             $table->timestamps();
         });
     }

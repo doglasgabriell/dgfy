@@ -11,14 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('usuario', function (Blueprint $table) {
+        Schema::create('albums', function (Blueprint $table) {
             $table->id();
+            $table->string("title");
+            $table->date("release_year");
+            $table->string("cover_image");
+            $table->foreignId("artist_id")->constrained()->cascadeOnDelete();
             $table->timestamps();
-            $table->string("name");
-            $table->string("email")->unique();
-            $table->string("password");
-            $table->file("pic_url");
-            
         });
     }
 
@@ -27,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('usuario');
+        Schema::dropIfExists('albums');
     }
 };
