@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string("title");
             $table->integer("duration_seconds");
             $table->integer("songs_quantity");
+            $table->softDeletes();
             $table->timestamps();
         });
     }

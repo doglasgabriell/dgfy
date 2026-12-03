@@ -17,6 +17,7 @@ return new class extends Migration
             $table->date("release_year");
             $table->string("cover_image");
             $table->foreignId("artist_id")->constrained()->cascadeOnDelete();
+            $table->softDeletes();
             $table->timestamps();
         });
     }
