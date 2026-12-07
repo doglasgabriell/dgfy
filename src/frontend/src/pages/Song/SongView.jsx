@@ -1,19 +1,24 @@
 import { Minimize2 } from "lucide-react";
 import ZoroWallpaper from "../../assets/gif/zoro-monochrome-one-piece-moewalls-com.mp4";
-import ImagemTeste from "../../assets/coverArtists/Doglas & lavinia.png";
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { usePlayer } from "../../hooks/usePlayer";
 
 import { ExpandedContext } from "../../context/ExpandedContext";
-import PlaylistRemovingOrAdition from "../../components/buttons/PlaylistRemovingOrAdition";
-import { ToastContainer } from "react-toastify/unstyled";
+import AddToPlaylistMenu from "../../components/buttons/AddToPlaylistMenu";
+import { FALLBACK_COVER } from "../../utils/media";
 
 // TODO FAZER FUNÇÃO PARA VERIFICAR O TEMPO EM QUE O MOUSE ESTÁ OCIOSO
 
 const SongView = () => {
-  // Context Expanded
   const { setExpanded } = useContext(ExpandedContext);
   const toggleExpandedFalse = () => setExpanded(false);
   const toggleExpandedTrue = () => setExpanded(true);
+  const { currentTrack } = usePlayer();
+  const navigate = useNavigate();
+  const handleMinimize = () =>
+    window.history.state?.idx > 0 ? navigate(-1) : navigate("/home/home-page");
+  useEffect(() => () => setExpanded(false), [setExpanded]);
 
   return (
     <div
@@ -34,10 +39,10 @@ const SongView = () => {
       <div className="absolute inset-0 w-full h-full bg-black/50 backdrop-blur-lg rounded-xl"></div>
 
       <div className=" w-full h-[10%] flex justify-between z-10">
-        <span className="text-white font-bold">{"NOME MÚSICA"}</span>
+        <span className="text-[#fff] font-bold">{currentTrack ? `${currentTrack.title} • ${currentTrack.artist}` : "Nada tocando"}</span>
         <div className="flex  gap-5">
-          <PlaylistRemovingOrAdition size={30} />
-          <Minimize2 className="text-zinc-100/40 hover:text-white transition-all cursor-pointer" />
+          <AddToPlaylistMenu track={currentTrack} size={30} />
+          <Minimize2 onClick={handleMinimize} className="text-zinc-100/40 hover:text-white transition-all cursor-pointer" />
         </div>
       </div>
 
@@ -45,10 +50,9 @@ const SongView = () => {
         <div
           // COLOCAR UM ANIMATE PULSE AQUI, CASO A MUSICA ESTEJA PARADA, A ANIMACAO PARA, QUANDO A MUSICA COMECAR A RODAR, A ANIMACAO RODA
           className="h-[90%] w-1/3 bg-cover bg-center rounded-xl shadow-xl/30 hover:scale-105 transition-all duration-500 ease-in-out cursor-pointer"
-          style={{ backgroundImage: `url(${ImagemTeste})` }}
+          style={{ backgroundImage: `url(${currentTrack?.cover ?? FALLBACK_COVER})` }}
         ></div>
       </div>
-      <ToastContainer />
     </div>
   );
 };

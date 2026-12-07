@@ -1,11 +1,14 @@
-import { ShuffleIcon } from "lucide-react"
+import { ShuffleIcon } from "lucide-react";
 
-const Shuffle = ({size}) => {
+const Shuffle = ({ size, active = false, onClick }) => {
   return (
-    <div>
-        <ShuffleIcon className="text-neutral-500 hover:scale-105 hover:text-white transition duration-200 cursor-pointer" size={size} />
-    </div>
-  )
-}
+    <button type="button" onClick={onClick} aria-label="Aleatório" title="Aleatório" className="cursor-pointer">
+      <ShuffleIcon
+        className={`${active ? "text-orange-500" : "text-neutral-500 hover:text-white"} hover:scale-105 transition duration-200`}
+        size={size}
+      />
+    </button>
+  );
+};
 
-export default Shuffle
+export default Shuffle;

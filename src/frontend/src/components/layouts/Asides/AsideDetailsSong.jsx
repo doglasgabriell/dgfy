@@ -1,90 +1,105 @@
-import {
-  ChevronLeft,
-  CirclePlus,
-  Maximize2,
-  PanelLeftOpen,
-} from "lucide-react";
+import { ChevronLeft, Maximize2, PanelLeftOpen } from "lucide-react";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import NexCard from "../Card/NexCard";
-import NextSong from "../../../data/NextSong";
-import { FcLike } from "react-icons/fc";
-const AsideDetailsSong = ({
-  image,
-  namePlaylist,
-  nameSong,
-  nameAutor,
-}) => {
+import AddToPlaylistMenu from "../../buttons/AddToPlaylistMenu";
+import { usePlayer } from "../../../hooks/usePlayer";
+import { FALLBACK_COVER } from "../../../utils/media";
+
+// Painel da direita: música atual + "Next in queue" vindo da fila real do player
+const AsideDetailsSong = () => {
+  const navigate = useNavigate();
+  const { currentTrack, playlistSource, upNext, playFromQueue, shuffle } = usePlayer();
+
   const [openAside, setOpenAside] = useState(false);
   const toggle = () => setOpenAside(!openAside);
 
-  const [ liked, setLiked ] = useState(false);
-  const toggleLike = () => setLiked(!liked);
+  const openSongView = () => currentTrack && navigate("/home/song-view");
 
-  return openAside ? (
-    // Aside completo
-    <div className="min-w-0 w-[20%] h-full group/textclip rounded-md group/arrowActive bg-linear-to-b from-zinc-900 to-zinc-950 p-4 flex flex-col  transition-all duration-300">
-      {/* TITULO SUPERIOR COM 5% ASIDE PRINCIPAL */}
-      <div className="flex gap-3 w-full h-[5%] items-center justify-around mb-4">
+  // título do topo leva para a playlist/álbum de onde a música veio
+  const openSource = () => {
+    if (playlistSource?.type === "album") return navigate(`/default/album?id=${playlistSource.id}`);
+    if (playlistSource) return navigate(`/default/playlist?id=${playlistSource.id}`);
+    if (currentTrack?.albumId) navigate(`/default/album?id=${currentTrack.albumId}`);
+  };
+  const heading = playlistSource?.title ?? currentTrack?.album ?? "Tocando agora";
+
+  if (!openAside) {
+    return (
+      <div
+        onClick={toggle}
+        className="min-w-0 w-[3%] rounded-md group/arrowActive cursor-pointer bg-linear-to-b from-zinc-900 to-zinc-950 flex justify-center items-center p-2 transition-all duration-200"
+      >
+        <ChevronLeft className="text-white/40 group-hover/arrowActive:text-white transition duration-200" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-w-0 w-[20%] h-full group/textclip rounded-md bg-linear-to-b from-zinc-900 to-zinc-950 p-4 flex flex-col overflow-y-auto transition-all duration-300">
+      <div className="flex gap-3 w-full items-center justify-around mb-4">
         <PanelLeftOpen
           onClick={toggle}
-          className="w-0 text-white/60 group-hover/textclip:w-[10%] transition-all duration-200 hover:text-white cursor-pointer"
+          className="w-0 shrink-0 text-white/60 group-hover/textclip:w-[10%] transition-all duration-200 hover:text-white cursor-pointer"
         />
-        <span className="w-full cursor-pointer group-hover/textclip:w-[80%] font-bold truncate text-clip text-white hover:underline decoration-2 underline-offset-2">
-          {namePlaylist}
+        <span
+          onClick={openSource}
+          className="w-full min-w-0 cursor-pointer font-bold truncate text-white hover:underline decoration-2 underline-offset-2"
+        >
+          {heading}
         </span>
-        <Maximize2 className="w-0 cursor-pointer group-hover/textclip:w-[10%] text-white/60 transition-all duration-200 hover:text-white hover:scale-105" />
+        <Maximize2
+          onClick={openSongView}
+          className="w-0 shrink-0 cursor-pointer group-hover/textclip:w-[10%] text-white/60 transition-all duration-200 hover:text-white hover:scale-105"
+        />
       </div>
 
-      {/* IMAGEM OCUPANDO 50% ASIDE PRINCIPAL */}
-      <div
-        className={`w-full h-[50%] bg-cover bg-center object-cover cursor-pointer rounded-lg mb-3`}
-        style={{ backgroundImage: `url(${image})` }}
-      ></div>
-
-      {/* INFORMACOES DA MUSICA OCUPANDO 10%  ASIDE PRINCIPAL*/}
-      <div className="flex justify-between h-[10%] items-center mb-4">
-        <div className="flex flex-col">
-          <span className="text-white cursor-pointer font-bold text-2xl hover:underline">
-            {nameSong}
-          </span>
-          <span className="text-white/60 hover:underline cursor-pointer decoration-white">
-            {nameAutor}
-          </span>
+      {!currentTrack ? (
+        <div className="flex flex-1 flex-col items-center justify-center text-center gap-2 text-white/60">
+          <p className="font-bold text-white">Nada tocando agora</p>
+          <p className="text-sm">Escolha uma música para ver os detalhes e a fila.</p>
         </div>
+      ) : (
+        <>
+          <img
+            onClick={openSongView}
+            src={currentTrack.cover ?? FALLBACK_COVER}
+            alt={currentTrack.title}
+            className="w-full aspect-square object-cover cursor-pointer rounded-lg mb-3 shadow-xl/30"
+          />
 
-        <button onClick={toggleLike}>
-          {liked ? (
-            <FcLike className="cursor-pointer hover:scale-105 transition-all size-6" />
-          ) : (
-            <CirclePlus className="text-white/60 cursor-pointer hover:text-white hover:scale-105 transition-all" />
-          )}
-        </button>
-      </div>
+          <div className="flex justify-between gap-2 items-center mb-4">
+            <div className="flex flex-col min-w-0">
+              <span onClick={openSongView} className="text-white cursor-pointer font-bold text-2xl truncate hover:underline">
+                {currentTrack.title}
+              </span>
+              <span className="text-white/60 truncate">{currentTrack.artist}</span>
+            </div>
+            <AddToPlaylistMenu track={currentTrack} size={24} />
+          </div>
 
-      {/* SECTION A SEGUIR OCUPANDO 35% DO ASIDE PRINCIPAL PEGANDO O RESTANTE E TOTALIZANDO OS 100% DO ASIDE*/}
-      <div className="flex flex-col p-4 gap-2 bg-white/10 w-full min-w-0 h-auto rounded-xl ">
-        <div className="w-full h-[10%] flex">
-          <span className="text-white font-bold">Next in queue</span>
-        </div>
+          <div className="flex flex-col p-4 gap-2 bg-white/10 w-full min-w-0 rounded-xl">
+            <div className="flex justify-between items-center">
+              <span className="text-white font-bold">Next in queue</span>
+              {shuffle && <span className="text-xs text-orange-500 font-bold">Aleatório</span>}
+            </div>
 
-        <div className="flex flex-col justify-center h-full w-full">
-          {NextSong.map((n) => (
-            <NexCard
-              key={n.id}
-              cover={n.cover}
-              name={n.title}
-              description={n.description}
-            />
-          ))}
-        </div>
-      </div>
-    </div>
-  ) : (
-    <div
-      onClick={toggle}
-      className="min-w-0 w-[3%] rounded-md group/arrowActive cursor-pointer bg-linear-to-b from-zinc-900 to-zinc-950 flex justify-center items-center p-2 transition-all duration-200"
-    >
-      <ChevronLeft className="text-white/40 group-hover/arrowActive:text-white transition duration-200" />
+            {upNext.length === 0 ? (
+              <p className="text-sm text-white/50">A fila acabou. Use o ícone de fila nas músicas para adicionar mais.</p>
+            ) : (
+              upNext.slice(0, 6).map((t) => (
+                <NexCard
+                  key={t.id}
+                  cover={t.cover}
+                  name={t.title}
+                  description={t.artist}
+                  onClick={() => playFromQueue(t)}
+                />
+              ))
+            )}
+          </div>
+        </>
+      )}
     </div>
   );
 };

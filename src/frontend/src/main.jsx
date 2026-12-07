@@ -5,8 +5,7 @@ import App from "./App.jsx";
 import Login from "./pages/Logins/Login.jsx";
 import ErrorPage from "./routes/ErrorPage";
 
-// Import do react router
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { createBrowserRouter, Navigate, RouterProvider } from "react-router-dom";
 import Register from "./pages/Logins/Register.jsx";
 import AppLogged from "./AppLogged.jsx";
 import HomePage from "./pages/Home/HomePage.jsx";
@@ -14,8 +13,13 @@ import SongView from "./pages/Song/SongView.jsx";
 import { ExpandedProvider } from "./context/ExpandedContext.jsx";
 import PlaylistPage from "./pages/Playlists/PlaylistPage.jsx";
 import AppDefault from "./AppDefault.jsx";
+import { PlayerProvider } from "./context/PlayerContext.jsx";
+import { ThemeProvider } from "./context/ThemeContext.jsx";
+import { PlaylistProvider } from "./context/PlaylistContext.jsx";
+import AlbumPage from "./pages/Album/AlbumPage.jsx";
+import ProtectedRoute from "./components/ProtectedRoute.jsx";
 
-// função browserRouter
+
 const router = createBrowserRouter([
   {
     path: "/",
@@ -32,8 +36,15 @@ const router = createBrowserRouter([
   },
   {
     path: "/home",
-    element: <AppLogged />,
+    element: (
+      <ProtectedRoute>
+        <PlaylistProvider>
+          <AppLogged />
+        </PlaylistProvider>
+      </ProtectedRoute>
+    ),
     children: [
+      { index: true, element: <Navigate to="home-page" replace /> },
       {
         path: "home-page",
         element: <HomePage />,
@@ -46,20 +57,35 @@ const router = createBrowserRouter([
   },
   {
     path: "default",
-    element: <AppDefault />,
+    element: (
+      <ProtectedRoute>
+        <PlaylistProvider>
+          <AppDefault />
+        </PlaylistProvider>
+      </ProtectedRoute>
+    ),
     children: [
+      { index: true, element: <Navigate to="/home/home-page" replace /> },
       {
         path: "playlist",
-        element: <PlaylistPage />
-      }
-    ]
+        element: <PlaylistPage />,
+      },
+      {
+        path: "album",
+        element: <AlbumPage />,
+      },
+    ],
   }
 ]);
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <ExpandedProvider>
-      <RouterProvider router={router} />
-    </ExpandedProvider>
+    <ThemeProvider>
+      <ExpandedProvider>
+        <PlayerProvider>
+          <RouterProvider router={router} />
+        </PlayerProvider>
+      </ExpandedProvider>
+    </ThemeProvider>
   </StrictMode>,
 );

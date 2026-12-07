@@ -1,8 +1,10 @@
 import { FaPlay } from "react-icons/fa";
+import { onImgError } from "../../../utils/media";
 
-const RecentsHome = ({ image, title, description }) => {
+const RecentsHome = ({ image, title, description, onClick }) => {
   return (
     <div
+      onClick={onClick}
       className="group/playCard relative w-full h-full hover:shadow-xl/30
  border border-white/10 bg-white/10 flex gap-5 items-center rounded-md cursor-pointer hover:bg-white/15 transition-all "
     >
@@ -13,6 +15,7 @@ const RecentsHome = ({ image, title, description }) => {
         className="h-full shadow-xl rounded-tl-md rounded-bl-md"
         src={image}
         alt={description}
+        onError={onImgError}
       />
       <span className="text-white font-bold">{title}</span>
     </div>

@@ -2,12 +2,14 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Album extends Model
 {
     use SoftDeletes;
+    use HasFactory;
     
     protected $fillable = [
         'title',
@@ -16,11 +18,11 @@ class Album extends Model
         'artist_id'
     ];
 
-    protected function artist() {
+    public function artist() {
         return $this->belongsTo(Artist::class);
     }
 
-    protected function songs() {
+    public function songs() {
         return $this->hasMany(Song::class);
     }
 }

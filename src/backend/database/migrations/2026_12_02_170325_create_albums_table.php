@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('albums', function (Blueprint $table) {
             $table->id();
             $table->string("title");
-            $table->date("release_year");
+            $table->integer("release_year");
             $table->string("cover_image");
             $table->foreignId("artist_id")->constrained()->cascadeOnDelete();
             $table->softDeletes();

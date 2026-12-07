@@ -5,9 +5,17 @@ import SingUpAside from "./components/layouts/Asides/SingUpAside";
 import Cardsignup from "./components/layouts/Card/Cardsignup";
 import Artists from "./components/Artists";
 import Songs from "./components/Songs";
-import artistsAPI from "./data/artistsAPI";
-import songsAPI from "./data/songsAPI";
-import axios from "axios";
+import { fetchItunesSongs, searchSongs } from "./services/itunes";
+import { normalizeItunesTrack } from "./utils/media";
+import { ArtistSkeleton, CardSkeleton } from "./components/skeletons/Skeleton";
+
+// Artistas montados a partir das músicas (1 por nome, com a capa da primeira música)
+const artistsFromTracks = (tracks) => {
+  const seen = new Set();
+  return tracks
+    .filter((t) => !seen.has(t.artist) && seen.add(t.artist))
+    .map((t) => ({ id: t.artist, name: t.artist, cover: t.cover, type: "Artista" }));
+};
 
 function App() {
   // Use state + funcao para setar o card de se inscrever
@@ -16,28 +24,36 @@ function App() {
     setCardsign(!cardsign);
   }
 
-  // FIND SONGS
+  // MÚSICAS EM ALTA (iTunes) + PESQUISA
   const [search, setSearch] = useState("");
-  const [songsData, setSongsData] = useState(null);
+  const [trending, setTrending] = useState([]);
+  const [results, setResults] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    async function findSong() {
-      try {
-        if (!search.trim()) {
-          setSongsData(null);
-          return;
-        }
-        const { data } = await axios.get(
-          `https://itunes.apple.com/search?term=${encodeURIComponent(search)}&entity=song&limit=10`,
-        );
-        setSongsData(data.results);
-      } catch (error) {
-        console.error(error);
-      }
-    }
+    fetchItunesSongs()
+      .then((list) => setTrending(list.map(normalizeItunesTrack)))
+      .catch(console.error)
+      .finally(() => setLoading(false));
+  }, []);
 
-    findSong();
+  useEffect(() => {
+    const term = search.trim();
+    if (!term) return;
+    let cancelled = false;
+    const timer = setTimeout(() => {
+      searchSongs(term, 10)
+        .then((list) => !cancelled && setResults(list.map(normalizeItunesTrack)))
+        .catch(console.error);
+    }, 400);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
   }, [search]);
+
+  const songs = search.trim() ? results : trending;
+  const artists = artistsFromTracks(trending);
 
   return (
     <div className="relative">
@@ -61,27 +77,17 @@ function App() {
                 </span>
               </div>
               <div className="flex gap-5 overflow-hidden mb-5">
-                {songsData ? (
-                  songsData.map((s) => (
-                    <Songs cardSign={showCardSign}
-                      key={s.trackId}
-                      title={s.artistName}
-                      cover={s.artworkUrl100}
-                      description={s.collectionName}
-                    />
-                  ))
-                ) : (
-                  <div className="flex gap-5 overflow-hidden mb-5">
-                    {songsAPI.map((song) => (
-                      <Songs cardSign={showCardSign}
-                        key={song.id}
-                        title={song.title}
-                        cover={song.cover}
-                        description={song.description}
-                      />
-                    ))}
-                  </div>
-                )}
+                {loading &&
+                  Array.from({ length: 7 }).map((_, i) => <CardSkeleton key={i} width="w-42" />)}
+                {songs.map((song) => (
+                  <Songs
+                    cardSign={showCardSign}
+                    key={song.id}
+                    title={song.title}
+                    cover={song.cover}
+                    description={song.artist}
+                  />
+                ))}
               </div>
             </div>
             <div className="flex flex-col gap-1">
@@ -97,7 +103,8 @@ function App() {
                 </span>
               </div>
               <div className="flex gap-5 h-auto overflow-hidden">
-                {artistsAPI.map((artist) => (
+                {loading && Array.from({ length: 7 }).map((_, i) => <ArtistSkeleton key={i} />)}
+                {artists.map((artist) => (
                   <Artists cardSign={showCardSign}
                     key={artist.id}
                     cover={artist.cover}
