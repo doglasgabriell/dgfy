@@ -151,8 +151,17 @@ const PlayerOn = () => {
         </div>
       </div>
 
+      {/* capa pequena (só em telas pequenas) para abrir a tela da música */}
+      <img
+        onClick={() => navigate("/home/song-view")}
+        className="md:hidden w-11 h-11 mr-2 rounded-md object-cover shrink-0 cursor-pointer"
+        src={currentTrack?.cover}
+        alt={currentTrack?.title}
+        onError={onImgError}
+      />
+
       {/* main player */}
-      <div className="w-full md:w-1/3 flex flex-col">
+      <div className="w-full min-w-0 md:w-1/3 flex flex-col">
         <div className="flex gap-5 items-center justify-center">
           <button type="button" onClick={playPrevious} aria-label="Anterior">
             <StepBack className="cursor-pointer hover:scale-110 transition-all" color="#ff8000" />
@@ -172,7 +181,7 @@ const PlayerOn = () => {
         </div>
 
         {/* minutes song */}
-        <div className="flex items-center justify-center gap-2 text-white opacity-70">
+        <div className="flex items-center justify-center gap-2 text-xs sm:text-base text-white opacity-70">
           {buffering && !noAudio && !audioError ? (
             <>
               <Skeleton className="h-4 w-10" />

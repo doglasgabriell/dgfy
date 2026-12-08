@@ -50,10 +50,10 @@ const Register = () => {
         className="bg-black w-full h-full absolute inset-0 bg-cover"
         style={{ backgroundImage: `url(${UraharaBankai})` }}
       ></div>
-      <div className="w-dvw h-dvh flex flex-col justify-center items-center text-amber-50 z-10 backdrop-blur-md bg-black/50">
-        <div className="flex flex-1 flex-col justify-center gap-10">
+      <div className="w-dvw h-dvh overflow-y-auto flex flex-col justify-start lg:justify-center items-center text-amber-50 z-10 backdrop-blur-md bg-black/50">
+        <div className="flex flex-1 shrink-0 flex-col justify-center gap-6 sm:gap-10 py-6 lg:py-0">
           <div className="flex flex-col items-center justify-center gap-5">
-            <div className="relative">
+            <div className="relative scale-75 sm:scale-100">
               <BsSpotify
                 className="bg-black shadow-xl z-2 rounded-full"
                 color="red"
@@ -65,9 +65,9 @@ const Register = () => {
                 size={120}
               />
             </div>
-            <h1 className="text-6xl font-bold animate-pulse">Sign up</h1>
+            <h1 className="text-4xl sm:text-6xl text-center font-bold animate-pulse">Sign up</h1>
           </div>
-          <form onSubmit={handleSubmit} className="flex flex-col gap-3 w-2xl">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-3 w-[90vw] max-w-2xl">
             <label className="font-bold" htmlFor="name-input">
               Name
             </label>
@@ -120,7 +120,7 @@ const Register = () => {
             <button
               type="submit"
               disabled={loading}
-              className="font-bold cursor-pointer bg-red-600 py-3 rounded-full text-2xl shadow-xl/30 hover:bg-red-700 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+              className="font-bold cursor-pointer bg-red-600 py-3 rounded-full text-xl sm:text-2xl shadow-xl/30 hover:bg-red-700 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {loading ? "Creating..." : "Sign up"}
             </button>
@@ -136,7 +136,7 @@ const Register = () => {
           </div>
         </div>
 
-        <footer className="flex flex-col justify-center items-center pb-6 text-zinc-400">
+        <footer className="flex flex-col justify-center items-center pb-6 px-4 text-center text-xs sm:text-base text-zinc-400">
           <p>This webiste was created by Dôglas for Academic purposes</p>
           <p>&copy; All rights reserved to dgfy</p>
         </footer>

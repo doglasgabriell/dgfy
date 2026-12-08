@@ -77,23 +77,23 @@ const StandardHeader = () => {
   return (
     <div className={`bg-zinc-950 min-h-0 w-full flex ${expanded ? "max-h-0 overflow-hidden opacity-0 p-0" : "max-h-24 opacity-100  p-3"} transition-[height_opacity] duration-1000`}>
       {/* Icon Page */}
-      <div className="w-1/3 h-full px-4">
+      <div className="shrink-0 lg:w-1/3 h-full px-1 sm:px-4">
         <img
           src={LogoLaranja}
           alt="Logo DGFY Laranja"
           onClick={() => navigate("/home/home-page")}
-          className="h-12 cursor-pointer"
+          className="h-9 sm:h-12 cursor-pointer"
         />
       </div>
       {/* Search */}
-      <div className="w-1/3 h-full flex items-center gap-3">
-        <div onClick={() => navigate("/home/home-page")} className="bg-zinc-800 p-2 rounded-full hover:scale-105 hover:bg-zinc-600 transition-all cursor-pointer">
+      <div className="flex-1 min-w-0 lg:flex-none lg:w-1/3 h-full flex items-center gap-2 sm:gap-3 px-2 lg:px-0">
+        <div onClick={() => navigate("/home/home-page")} className="hidden sm:block shrink-0 bg-zinc-800 p-2 rounded-full hover:scale-105 hover:bg-zinc-600 transition-all cursor-pointer">
           <House className="text-orange-500" size={30} />
         </div>
-        <form onSubmit={handleSubmit} className="w-full relative" role="search">
-          <Search className="absolute bottom-3 left-2 text-zinc-400/80" />
+        <form onSubmit={handleSubmit} className="w-full min-w-0 relative" role="search">
+          <Search className="absolute bottom-1.5 sm:bottom-3 left-2 text-zinc-400/80" />
           <input
-            className="bg-zinc-800 p-3 px-10 text-white placeholder:font-bold rounded-full w-full focus:outline-3 focus:outline-orange-500 hover:bg-zinc-700 transition-colors"
+            className="bg-zinc-800 p-2 sm:p-3 px-10 text-sm sm:text-base text-white placeholder:font-bold rounded-full w-full focus:outline-3 focus:outline-orange-500 hover:bg-zinc-700 transition-colors"
             type="search"
             placeholder="O que você quer ouvir?"
             value={term}
@@ -104,7 +104,7 @@ const StandardHeader = () => {
               type="button"
               onClick={clearSearch}
               aria-label="Limpar pesquisa"
-              className="absolute right-3 bottom-3 text-zinc-400 hover:text-white cursor-pointer"
+              className="absolute right-3 bottom-1.5 sm:bottom-3 text-zinc-400 hover:text-white cursor-pointer"
             >
               <X />
             </button>
@@ -112,12 +112,12 @@ const StandardHeader = () => {
         </form>
       </div>
       {/* Menu */}
-      <div className="w-1/3 flex h-full px-4 items-center justify-end gap-5">
+      <div className="shrink-0 lg:w-1/3 flex h-full px-1 sm:px-4 items-center justify-end gap-3 sm:gap-5">
         <a
           href="https://github.com/doglasgabriell"
           target="_blank"
           type="button"
-          className="text-zinc-400 font-bold hover:text-zinc-300 cursor-pointer transition-all"
+          className="hidden lg:inline text-zinc-400 font-bold hover:text-zinc-300 cursor-pointer transition-all"
         >
           Git Hub do Gabriell
         </a>
@@ -141,7 +141,7 @@ const StandardHeader = () => {
               size={35}
             />
             {tapProfile && (
-              <div className="absolute z-10 w-80 p-1 top-12.5 -right-5.5 flex flex-col bg-zinc-800 border border-white/10 rounded-sm">
+              <div className="absolute z-10 w-64 sm:w-80 p-1 top-12.5 -right-1 sm:-right-5.5 flex flex-col bg-zinc-800 border border-white/10 rounded-sm">
                 <div className="h-8 px-2 w-full flex items-center hover:bg-zinc-700 hover:rounded-sm transition-all cursor-pointer">
                   <span className=" text-white font-bold">{getUser()?.name ?? "Perfil"}</span>
                 </div>

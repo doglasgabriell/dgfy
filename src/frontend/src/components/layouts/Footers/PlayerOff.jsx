@@ -41,10 +41,10 @@ const PlayerOff = () => {
 
   return (
     <div className={`flex bg-zinc-950 w-full justify-center items-center ${expanded ? "max-h-0 opacity-0 overflow-hidden p-0" : "max-h-24 opacity-100 p-2 "} transition-[height_opacity] duration-1000`}>
-      <div className="w-1/3 flex h-full"></div>
+      <div className="hidden md:flex w-1/3 h-full"></div>
 
       {/* main player */}
-      <div className="w-1/3 flex flex-col">
+      <div className="w-full md:w-1/3 flex flex-col">
         {/* Stop and next song */}
         <div className="flex gap-5 items-center justify-center opacity-50">
           <StepBack className="cursor-not-allowed" color="#ff8000" />
@@ -55,7 +55,7 @@ const PlayerOff = () => {
         </div>
 
         {/* minutes song */}
-        <div className="flex items-center justify-center gap-2 text-white opacity-70">
+        <div className="flex items-center justify-center gap-2 text-xs sm:text-base text-white opacity-70">
           <span>0:00</span>
           <div className="w-3/4 h-1 bg-zinc-100 cursor-not-allowed"></div>
           <span>0:00</span>
@@ -63,7 +63,7 @@ const PlayerOff = () => {
       </div>
 
       {/* volume */}
-      <div className="w-1/3 flex items-center justify-end gap-3 px-5">
+      <div className="hidden md:flex w-1/3 items-center justify-end gap-3 px-5">
         <button className="cursor-pointer" onClick={swithShuffle}>
           {shuffle ? (
             <Shuffle

@@ -5,11 +5,11 @@ import ichigoVastoLordeGif from "../../../assets/gif/ichigo-vasto-lorde.gif"
 const Cardsignup = ({ hiddenCard }) => {
   return (
     // Fundo de trás preenchendo tudo com blur
-    <div className="w-dvw h-dvh absolute  flex justify-center items-center bg-zinc-700/50 z-10 backdrop-blur-sm">
-      <div className="flex justify-center bg-cover items-center h-100 w-150 shadow-xl/30 rounded-xl"  style={{ backgroundImage: `url(${ichigoVastoLordeGif})` }}>
+    <div className="w-dvw h-dvh fixed inset-0 lg:absolute lg:inset-auto  flex justify-center items-center bg-zinc-700/50 z-10 backdrop-blur-sm">
+      <div className="flex justify-center bg-cover items-center w-[92vw] max-w-150 sm:h-100 shadow-xl/30 rounded-xl"  style={{ backgroundImage: `url(${ichigoVastoLordeGif})` }}>
         <div className="w-full h-full bg-black/50 backdrop-blur-sm rounded-xl">
-          <div className="flex gap-10 p-10 h-100 items-center">
-            <div className="w-100">
+          <div className="flex flex-col sm:flex-row gap-6 sm:gap-10 p-6 sm:p-10 sm:h-100 items-center">
+            <div className="w-40 sm:w-100">
               <img
                 src="/src/assets/coverArtists/Doglas & lavinia.png"
                 alt="Logo do spotify vermelha"
@@ -17,7 +17,7 @@ const Cardsignup = ({ hiddenCard }) => {
               />
             </div>
             <div className="flex flex-col gap-5">
-              <p className="text-2xl font-bold text-center text-white">
+              <p className="text-xl sm:text-2xl font-bold text-center text-white">
                 Escute com uma conta gratuíta no dgfy
               </p>
               <div className="flex flex-col items-center gap-4">

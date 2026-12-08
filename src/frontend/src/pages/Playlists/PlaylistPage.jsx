@@ -92,14 +92,14 @@ const PlaylistPage = () => {
 
   return (
     <div className="w-full min-h-full bg-linear-to-b from-zinc-800 to-zinc-950 rounded-xl flex flex-col @container">
-      <div className="w-full bg-zinc-800 flex py-6 px-5 rounded-t-xl">
+      <div className="w-full bg-zinc-800 flex flex-col sm:flex-row items-center sm:items-stretch gap-4 sm:gap-0 py-6 px-4 sm:px-5 rounded-t-xl">
         <img
-          className="h-32 md:h-38 lg:h-44 aspect-square object-cover shrink-0 rounded-lg shadow-xl/30"
+          className="h-40 sm:h-32 md:h-38 lg:h-44 aspect-square object-cover shrink-0 rounded-lg shadow-xl/30"
           src={playlistCover(playlist)}
           alt={playlist.title}
           onError={onImgError}
         />
-        <div className="min-w-0 flex flex-col justify-center px-5">
+        <div className="w-full sm:w-auto min-w-0 flex flex-col justify-center items-center sm:items-start text-center sm:text-left sm:px-5">
           <span className="text-sm font-medium text-white">Playlist</span>
 
           {editing ? (
@@ -113,20 +113,20 @@ const PlaylistPage = () => {
                 if (e.key === "Escape") setEditing(false);
               }}
               maxLength={60}
-              className="my-2 bg-white/10 text-white text-[clamp(1.5rem,6cqw,3rem)] font-extrabold rounded-md px-2 outline-none focus:outline-2 focus:outline-orange-500"
+              className="w-full my-2 bg-white/10 text-white text-[clamp(1.5rem,6cqw,3rem)] font-extrabold rounded-md px-2 outline-none focus:outline-2 focus:outline-orange-500"
             />
           ) : (
             <h1
               onClick={startEditing}
               title="Clique para renomear"
-              className="group/title flex items-center gap-3 text-white text-[clamp(1.5rem,8cqw,4rem)] font-extrabold tracking-tight leading-none my-2 cursor-pointer"
+              className="group/title max-w-full flex items-center gap-3 text-white text-[clamp(1.5rem,8cqw,4rem)] font-extrabold tracking-tight leading-none my-2 cursor-pointer"
             >
               <span className="truncate">{playlist.title}</span>
-              <Pencil className="hidden group-hover/title:block text-white/50 shrink-0" size={24} />
+              <Pencil className="block lg:hidden lg:group-hover/title:block text-white/50 shrink-0" size={24} />
             </h1>
           )}
 
-          <div className="flex flex-wrap gap-x-2 text-sm">
+          <div className="flex flex-wrap justify-center sm:justify-start gap-x-2 text-sm">
             <span className="text-white font-bold">{getUser()?.name ?? "Você"}</span>
             <span className="text-neutral-400">
               {`• criada em ${formatDate(playlist.createdAt)} • ${tracks.length} músicas, ${formatTotalMinutes(playlistSeconds(playlist))} min`}
@@ -134,7 +134,7 @@ const PlaylistPage = () => {
           </div>
         </div>
       </div>
-      <div className="w-full p-5 flex gap-5 items-center">
+      <div className="w-full p-4 sm:p-5 flex flex-wrap gap-4 sm:gap-5 items-center">
         <button
           type="button"
           onClick={handlePlay}
@@ -151,7 +151,7 @@ const PlaylistPage = () => {
       </div>
 
       {/* MÚSICAS */}
-      <div className="flex flex-col w-full px-8">
+      <div className="flex flex-col w-full px-2 sm:px-5 lg:px-8">
         <TrackHeader />
         <div className="w-full mt-3">
           {tracks.length === 0 && (
@@ -176,8 +176,8 @@ const PlaylistPage = () => {
       </div>
 
       {/* ADICIONAR MÚSICAS */}
-      <div className="flex flex-col gap-4 w-full px-8 py-10 mt-6 border-t border-white/10">
-        <h2 className="text-white text-xl font-bold">Vamos encontrar algo para sua playlist</h2>
+      <div className="flex flex-col gap-4 w-full px-4 sm:px-5 lg:px-8 py-8 lg:py-10 mt-6 border-t border-white/10">
+        <h2 className="text-white text-lg sm:text-xl font-bold">Vamos encontrar algo para sua playlist</h2>
         <div className="relative max-w-md">
           <Search className="absolute left-3 top-3 text-zinc-400" size={20} />
           <input
@@ -218,7 +218,7 @@ const PlaylistPage = () => {
                     addTrack(playlist.id, r);
                     toast.success(`${r.title} adicionada`);
                   }}
-                  className="px-4 py-1.5 rounded-full border border-white/40 text-white font-bold hover:scale-105 hover:border-white transition cursor-pointer disabled:opacity-40 disabled:cursor-default disabled:hover:scale-100"
+                  className="shrink-0 px-3 sm:px-4 py-1.5 text-sm sm:text-base rounded-full border border-white/40 text-white font-bold hover:scale-105 hover:border-white transition cursor-pointer disabled:opacity-40 disabled:cursor-default disabled:hover:scale-100"
                 >
                   {added ? "Adicionada" : "Adicionar"}
                 </button>

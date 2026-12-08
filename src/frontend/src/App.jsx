@@ -59,26 +59,26 @@ function App() {
     <div className="relative">
       {/* Adicioa o card na tela se o user clicar em um botão antes de se fzr o "login" */}
       {cardsign && <Cardsignup hiddenCard={showCardSign} />}
-      <div className="h-screen flex flex-col bg-zinc-950">
+      <div className="h-dvh flex flex-col bg-zinc-950">
         <SignUpHeader search={search} setSearch={setSearch} />
         <div className="flex flex-1 gap-2 p-2 overflow-hidden">
           <SingUpAside cardBtn={showCardSign} />
-          <main className="flex flex-1 flex-col p-10  overflow-y-auto bg-linear-to-b from-zinc-800 to-zinc-950 rounded-lg relative">
+          <main className="flex flex-1 flex-col min-w-0 p-4 sm:p-6 lg:p-10  overflow-y-auto bg-linear-to-b from-zinc-800 to-zinc-950 rounded-lg relative">
             <div className="flex flex-col gap-1">
               <div className="flex justify-between text-white items-center mb-5">
-                <h2 className="text-2xl font-bold cursor-pointer hover:underline transition-all">
+                <h2 className="text-xl sm:text-2xl font-bold cursor-pointer hover:underline transition-all">
                   Músicas em alta
                 </h2>
                 <span
                   onClick={showCardSign}
-                  className="font-bold opacity-50 cursor-pointer hover:underline transition-all"
+                  className="shrink-0 text-sm sm:text-base font-bold opacity-50 cursor-pointer hover:underline transition-all"
                 >
                   Mostrar tudo
                 </span>
               </div>
-              <div className="flex gap-5 overflow-hidden mb-5">
+              <div className="flex gap-3 sm:gap-5 overflow-x-auto lg:overflow-hidden mb-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {loading &&
-                  Array.from({ length: 7 }).map((_, i) => <CardSkeleton key={i} width="w-42" />)}
+                  Array.from({ length: 7 }).map((_, i) => <CardSkeleton key={i} width="w-32 sm:w-36 lg:w-42" />)}
                 {songs.map((song) => (
                   <Songs
                     cardSign={showCardSign}
@@ -92,17 +92,17 @@ function App() {
             </div>
             <div className="flex flex-col gap-1">
               <div className="flex justify-between text-white items-center mb-5">
-                <h2 className="text-2xl font-bold cursor-pointer hover:underline transition-all">
+                <h2 className="text-xl sm:text-2xl font-bold cursor-pointer hover:underline transition-all">
                   Artistas Populares
                 </h2>
                 <span
                   onClick={showCardSign}
-                  className="font-bold opacity-50 cursor-pointer hover:underline transition-all"
+                  className="shrink-0 text-sm sm:text-base font-bold opacity-50 cursor-pointer hover:underline transition-all"
                 >
                   Mostrar tudo
                 </span>
               </div>
-              <div className="flex gap-5 h-auto overflow-hidden">
+              <div className="flex gap-3 sm:gap-5 h-auto overflow-x-auto lg:overflow-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {loading && Array.from({ length: 7 }).map((_, i) => <ArtistSkeleton key={i} />)}
                 {artists.map((artist) => (
                   <Artists cardSign={showCardSign}

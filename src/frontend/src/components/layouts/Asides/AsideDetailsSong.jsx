@@ -28,7 +28,7 @@ const AsideDetailsSong = () => {
     return (
       <div
         onClick={toggle}
-        className="min-w-0 w-[3%] rounded-md group/arrowActive cursor-pointer bg-linear-to-b from-zinc-900 to-zinc-950 flex justify-center items-center p-2 transition-all duration-200"
+        className="min-w-0 w-[3%] rounded-md group/arrowActive cursor-pointer bg-linear-to-b from-zinc-900 to-zinc-950 hidden lg:flex justify-center items-center p-2 transition-all duration-200"
       >
         <ChevronLeft className="text-white/40 group-hover/arrowActive:text-white transition duration-200" />
       </div>
@@ -36,7 +36,7 @@ const AsideDetailsSong = () => {
   }
 
   return (
-    <div className="min-w-0 w-[20%] h-full group/textclip rounded-md bg-linear-to-b from-zinc-900 to-zinc-950 p-4 flex flex-col overflow-y-auto transition-all duration-300">
+    <div className="min-w-0 w-[20%] h-full group/textclip rounded-md bg-linear-to-b from-zinc-900 to-zinc-950 p-4 hidden lg:flex flex-col overflow-y-auto transition-all duration-300">
       <div className="flex gap-3 w-full items-center justify-around mb-4">
         <PanelLeftOpen
           onClick={toggle}

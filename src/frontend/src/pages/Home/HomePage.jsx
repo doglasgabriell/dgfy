@@ -149,7 +149,7 @@ const HomePage = () => {
   return (
     <div className="relative w-full min-w-0 h-full flex gap-2">
       <StandardAside />
-      <div className="h-full min-w-0 px-8 py-3 rounded-md flex flex-1 flex-col gap-6 bg-linear-to-b from-zinc-800 to-zinc-950 overflow-y-auto">
+      <div className="h-full min-w-0 px-3 sm:px-5 lg:px-8 py-3 rounded-md flex flex-1 flex-col gap-6 bg-linear-to-b from-zinc-800 to-zinc-950 overflow-y-auto">
         {/* FILTROS */}
         <div className="flex gap-3 w-full items-center flex-wrap">
           {FILTERS.map((f) => (
@@ -190,7 +190,7 @@ const HomePage = () => {
         {/* TUDO */}
         {!error && filter === "all" && (
           <>
-            <div className="grid grid-cols-4 gap-3 auto-rows-[75px]">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 auto-rows-[56px] sm:auto-rows-[75px]">
               {loading &&
                 Array.from({ length: 8 }).map((_, i) => (
                   <RecentSkeleton key={i} />

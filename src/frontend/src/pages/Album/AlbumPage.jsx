@@ -77,18 +77,18 @@ const AlbumPage = () => {
 
   return (
     <div className="w-full min-h-full bg-linear-to-b from-zinc-800 to-zinc-950 rounded-xl flex flex-col @container">
-      <div className="w-full bg-zinc-800 flex py-6 px-5 rounded-t-xl">
+      <div className="w-full bg-zinc-800 flex flex-col sm:flex-row items-center sm:items-stretch gap-4 sm:gap-0 py-6 px-4 sm:px-5 rounded-t-xl">
         {loading ? (
           <CollectionHeaderSkeleton />
         ) : (
           <img
-            className="h-32 md:h-38 lg:h-44 aspect-square object-cover shrink-0 rounded-lg shadow-xl/30"
+            className="h-40 sm:h-32 md:h-38 lg:h-44 aspect-square object-cover shrink-0 rounded-lg shadow-xl/30"
             src={album?.cover}
             alt={album?.title}
             onError={onImgError}
           />
         )}
-        <div className="min-w-0 flex flex-col justify-center px-5">
+        <div className="w-full sm:w-auto min-w-0 flex flex-col justify-center items-center sm:items-start text-center sm:text-left sm:px-5">
           {!loading && (
             album && (
               <>
@@ -96,7 +96,7 @@ const AlbumPage = () => {
                 <h1 className="text-white text-[clamp(1.5rem,7cqw,3.5rem)] font-extrabold tracking-tight leading-none my-2 line-clamp-2">
                   {album.title}
                 </h1>
-                <div className="flex flex-wrap gap-x-2 text-sm">
+                <div className="flex flex-wrap justify-center sm:justify-start gap-x-2 text-sm">
                   <span className="text-white font-bold">{album.artist}</span>
                   <span className="text-neutral-400">
                     {`• ${album.year} • ${tracks.length} músicas, ${formatTotalMinutes(totalSeconds)} min`}
@@ -112,7 +112,7 @@ const AlbumPage = () => {
         <ErrorState message="Não foi possível carregar o álbum 😕" onRetry={() => setReloadKey((k) => k + 1)} />
       ) : (
         <>
-          <div className="w-full p-5 flex gap-5 items-center">
+          <div className="w-full p-4 sm:p-5 flex flex-wrap gap-4 sm:gap-5 items-center">
             {loading ? <ControlsSkeleton /> : <>
             <button
               type="button"
@@ -128,14 +128,14 @@ const AlbumPage = () => {
               type="button"
               onClick={saveAsPlaylist}
               disabled={loading || !tracks.length}
-              className="flex items-center gap-2 px-4 py-2 rounded-full border border-white/30 text-white font-bold hover:border-white hover:scale-105 transition cursor-pointer disabled:opacity-40"
+              className="flex items-center gap-2 px-4 py-2 rounded-full border border-white/30 text-sm sm:text-base text-white font-bold hover:border-white hover:scale-105 transition cursor-pointer disabled:opacity-40"
             >
               <ListPlus size={20} /> Salvar como playlist
             </button>
             </>}
           </div>
 
-          <div className="flex flex-col w-full px-8 pb-10">
+          <div className="flex flex-col w-full px-2 sm:px-5 lg:px-8 pb-10">
             <TrackHeader thirdLabel="Artista" />
             <div className="w-full mt-3">
               {loading &&

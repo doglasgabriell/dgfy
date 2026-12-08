@@ -2,7 +2,7 @@ import { IoMdAdd } from "react-icons/io";
 
 const SingUpAside = ({cardBtn}) => {
   return (
-    <aside className="flex flex-col sticky p-3 w-100 bg-linear-to-b from-zinc-800 to-zinc-950 gap-4 rounded-lg">
+    <aside className="hidden lg:flex flex-col sticky p-3 w-100 bg-linear-to-b from-zinc-800 to-zinc-950 gap-4 rounded-lg">
       <div className="text-white p-4">
         <header className="flex justify-between items-center font-bold">
           <p>Sua biblioteca</p>

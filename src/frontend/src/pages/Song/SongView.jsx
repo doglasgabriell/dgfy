@@ -22,7 +22,7 @@ const SongView = () => {
 
   return (
     <div
-      className="h-full min-h-0 min-w-0 w-full flex flex-col items-center relative p-10"
+      className="h-full min-h-0 min-w-0 w-full flex flex-col items-center relative p-4 sm:p-6 lg:p-10"
       onMouseOver={toggleExpandedFalse}
       onMouseOut={toggleExpandedTrue}
     >
@@ -38,9 +38,9 @@ const SongView = () => {
 
       <div className="absolute inset-0 w-full h-full bg-black/50 backdrop-blur-lg rounded-xl"></div>
 
-      <div className=" w-full h-[10%] flex justify-between z-10">
-        <span className="text-[#fff] font-bold">{currentTrack ? `${currentTrack.title} • ${currentTrack.artist}` : "Nada tocando"}</span>
-        <div className="flex  gap-5">
+      <div className=" w-full h-[10%] flex justify-between gap-3 z-10">
+        <span className="text-[#fff] font-bold text-sm sm:text-base min-w-0 truncate">{currentTrack ? `${currentTrack.title} • ${currentTrack.artist}` : "Nada tocando"}</span>
+        <div className="flex shrink-0 gap-5">
           <AddToPlaylistMenu track={currentTrack} size={30} />
           <Minimize2 onClick={handleMinimize} className="text-zinc-100/40 hover:text-white transition-all cursor-pointer" />
         </div>
@@ -49,7 +49,7 @@ const SongView = () => {
       <div className="w-full h-[90%] absolute  flex items-center justify-center">
         <div
           // COLOCAR UM ANIMATE PULSE AQUI, CASO A MUSICA ESTEJA PARADA, A ANIMACAO PARA, QUANDO A MUSICA COMECAR A RODAR, A ANIMACAO RODA
-          className="h-[90%] w-1/3 bg-cover bg-center rounded-xl shadow-xl/30 hover:scale-105 transition-all duration-500 ease-in-out cursor-pointer"
+          className="w-[80%] sm:w-2/3 md:w-1/2 aspect-square max-h-[80%] lg:aspect-auto lg:max-h-none lg:h-[90%] lg:w-1/3 bg-cover bg-center rounded-xl shadow-xl/30 hover:scale-105 transition-all duration-500 ease-in-out cursor-pointer"
           style={{ backgroundImage: `url(${currentTrack?.cover ?? FALLBACK_COVER})` }}
         ></div>
       </div>

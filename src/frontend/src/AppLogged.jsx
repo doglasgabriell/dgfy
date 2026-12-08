@@ -11,10 +11,10 @@ const AppLogged = () => {
   const { theme } = useTheme();
 
   return (
-    <div className={`h-screen flex flex-col bg-zinc-950 ${theme === "light" ? "light" : ""}`}>
+    <div className={`h-dvh flex flex-col bg-zinc-950 ${theme === "light" ? "light" : ""}`}>
       <StandardHeader />
 
-      <main className="flex flex-1 flex-col min-h-0 p-3 overflow-y-auto bg-zinc-950 rounded-lg">
+      <main className="flex flex-1 flex-col min-h-0 p-2 sm:p-3 overflow-y-auto bg-zinc-950 rounded-lg">
         <Outlet />
       </main>
 
