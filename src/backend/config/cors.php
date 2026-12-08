@@ -13,11 +13,13 @@ return [
         'http://localhost:3000',
         'http://localhost:5173',
         'http://127.0.0.1:5173',
-        'https://dgfyfiec.vercel.app'
+        'https://dgfyfiec.vercel.app',
+        'https://dgfy.vercel.app',
     ],
 
-    // Alternativa com regex (ex.: qualquer porta no localhost)
-    'allowed_origins_patterns' => ['#^https://dgfyfiec.*-doglas\.vercel\.app$#'],
+    'allowed_origins_patterns' => [
+        '#^https://dgfy[a-z0-9-]*\.vercel\.app$#',
+    ],
 
     // Headers que o front pode enviar (Authorization é o do Bearer token)
     'allowed_headers' => ['Content-Type', 'Accept', 'Authorization', 'X-Requested-With'],
