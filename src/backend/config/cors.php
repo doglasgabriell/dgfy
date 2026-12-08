@@ -17,7 +17,7 @@ return [
     ],
 
     // Alternativa com regex (ex.: qualquer porta no localhost)
-    'allowed_origins_patterns' => [],
+    'allowed_origins_patterns' => ['#^https://dgfyfiec.*-doglas\.vercel\.app$#'],
 
     // Headers que o front pode enviar (Authorization é o do Bearer token)
     'allowed_headers' => ['Content-Type', 'Accept', 'Authorization', 'X-Requested-With'],
